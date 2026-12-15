@@ -607,7 +607,7 @@ class GravitationalWaveCalculator:
                \left(\frac{\kappa_{\rm sw}\,\alpha}{1+\alpha}\right)^2
                \left(\frac{100}{g_*}\right)^{1/3} Y_{\rm sup}, \\[0.7em]
             \kappa_{\rm sw}(\alpha)
-            &= \frac{\alpha}{0.73 + 0.83\sqrt{\alpha} + \alpha}, \\[0.7em]
+            &= \frac{\alpha}{0.73 + 0.083\sqrt{\alpha} + \alpha}, \\[0.7em]
             S_{\rm sw}(f)
             &= \left(\frac{f}{f_{\rm sw}}\right)^3
                \left[
@@ -686,7 +686,7 @@ class GravitationalWaveCalculator:
         if kappa_sw is None:
             # Standard fit for the efficiency of converting vacuum energy
             # into bulk kinetic energy of the plasma.
-            kappa_sw = alpha / (0.73 + 0.83 * np.sqrt(alpha) + alpha)
+            kappa_sw = alpha / (0.73 + 0.083 * np.sqrt(alpha) + alpha)
         kappa_sw = float(kappa_sw)
 
         if y_sup is None:
@@ -926,7 +926,7 @@ class GravitationalWaveCalculator:
                 )
 
             # Standard sound-wave efficiency fit κ_sw(α)
-            kappa_sw_eff = alpha / (0.73 + 0.83 * np.sqrt(alpha) + alpha)
+            kappa_sw_eff = alpha / (0.73 + 0.083 * np.sqrt(alpha) + alpha)
 
             kappa_turb = epsilon * kappa_sw_eff
 
@@ -1594,7 +1594,7 @@ def gw_omega_sw_h2(
         raise ValueError("gw_omega_sw_h2: v_w must be positive.")
 
     if kappa_sw is None:
-        kappa_sw = alpha / (0.73 + 0.83 * np.sqrt(alpha) + alpha)
+        kappa_sw = alpha / (0.73 + 0.083 * np.sqrt(alpha) + alpha)
     kappa_sw = float(kappa_sw)
 
     if y_sup is None:
@@ -1724,7 +1724,7 @@ def gw_omega_turb_h2(
             raise ValueError(
                 "gw_omega_turb_h2: epsilon should lie in [0, 1] if provided."
             )
-        kappa_sw_eff = alpha / (0.73 + 0.83 * np.sqrt(alpha) + alpha)
+        kappa_sw_eff = alpha / (0.73 + 0.083 * np.sqrt(alpha) + alpha)
         kappa_turb = epsilon * kappa_sw_eff
 
     kappa_turb = float(kappa_turb)
